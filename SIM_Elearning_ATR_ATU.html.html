@@ -1,0 +1,1765 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meja Kerja Guru Profesional | Agribisnis Ternak (ATR & ATU)</title>
+    <!-- Memuat Tailwind CSS untuk tata letak responsif & modern -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Memuat Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Memuat Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        // Konfigurasi palet warna kustom Tailwind
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            950: '#0f172a',
+                            900: '#1e3a8a',
+                            800: '#1e40af',
+                            700: '#1d4ed8',
+                        },
+                        softblue: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            200: '#bae6fd',
+                            500: '#3b82f6',
+                        },
+                        emeraldaccent: '#10b981',
+                        pinkaccent: '#ec4899',
+                        yellowaccent: '#eab308',
+                        orangeaccent: '#f97316',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Animasi Running Text (Marquee Ticker) yang halus */
+        @keyframes marquee-scroll {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+        .marquee-wrapper {
+            overflow: hidden;
+            white-space: nowrap;
+            position: relative;
+        }
+        .marquee-content {
+            display: inline-block;
+            padding-left: 100%;
+            animation: marquee-scroll 34s linear infinite;
+        }
+        .marquee-wrapper:hover .marquee-content {
+            animation-play-state: paused;
+        }
+        /* Scrollbar halus */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #94a3b8;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #64748b;
+        }
+        /* Transisi halaman mulus */
+        .tab-panel {
+            animation: fadeIn 0.25s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Animasi Ken Burns halus & progress bar durasi singkat untuk Hero Slideshow */
+        @keyframes kenBurns {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.08); }
+        }
+        .slide-active .slide-img {
+            animation: kenBurns 4s ease-out forwards;
+        }
+        @keyframes slideProgress {
+            0% { width: 0%; }
+            100% { width: 100%; }
+        }
+        .progress-anim {
+            animation: slideProgress 3.5s linear forwards;
+        }
+    </style>
+</head>
+<body class="bg-softblue-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col">
+
+    <!-- ==================== OVERLAY SIDEBAR MOBILE ==================== -->
+    <div id="mobileOverlay" class="fixed inset-0 bg-navy-950/60 backdrop-blur-sm z-40 hidden lg:hidden" onclick="toggleSidebar()"></div>
+
+    <!-- ==================== SIDEBAR NAVIGASI (BIRU NAVY) ==================== -->
+    <aside id="sidebar" class="fixed top-0 left-0 z-50 h-full w-72 bg-gradient-to-b from-navy-950 via-navy-900 to-navy-950 text-white shadow-2xl transform -translate-x-full lg:translate-x-0 transition-transform duration-300 flex flex-col justify-between">
+        <div>
+            <!-- Logo & Identitas Guru -->
+            <div class="p-6 border-b border-white/10">
+                <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-softblue-500 via-emeraldaccent to-yellowaccent flex items-center justify-center shadow-lg shadow-blue-500/30 shrink-0">
+                        <i data-lucide="graduation-cap" class="w-6 h-6 text-white"></i>
+                    </div>
+                    <div>
+                        <h1 class="font-bold text-base leading-tight tracking-tight">Meja Kerja Guru</h1>
+                        <p class="text-[11px] text-softblue-200 font-medium">LMS ATR &amp; ATU • STEAM Lab</p>
+                    </div>
+                </div>
+                <div class="mt-4 flex flex-wrap gap-1.5">
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emeraldaccent/20 text-emerald-300 border border-emeraldaccent/30">Ruminansia</span>
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-orangeaccent/20 text-orange-300 border border-orangeaccent/30">Unggas</span>
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-pinkaccent/20 text-pink-300 border border-pinkaccent/30">E-Learning</span>
+                </div>
+            </div>
+
+            <!-- Menu Navigasi Utama -->
+            <nav class="p-4 space-y-1 overflow-y-auto max-h-[calc(100vh-220px)]" aria-label="Menu Utama">
+                <p class="px-3 text-[10px] font-bold uppercase tracking-widest text-softblue-200/70 mb-1.5">Beranda &amp; LMS</p>
+
+                <button onclick="switchTab('beranda')" data-tab="beranda" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all bg-white/15 text-white shadow-sm border border-white/15">
+                    <i data-lucide="home" class="w-4 h-4 text-softblue-200 shrink-0"></i>
+                    <span>Beranda (Home)</span>
+                </button>
+
+                <button onclick="switchTab('siswa')" data-tab="siswa" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all text-slate-200 hover:bg-white/10 hover:text-white">
+                    <i data-lucide="users" class="w-4 h-4 text-softblue-200 shrink-0"></i>
+                    <span>Kelas &amp; Data Siswa</span>
+                    <span id="sidebarStudentCount" class="ml-auto px-2 py-0.5 text-[10px] rounded-full bg-softblue-500/30 text-softblue-100 font-semibold">0</span>
+                </button>
+
+                <button onclick="switchTab('mapel')" data-tab="mapel" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all text-slate-200 hover:bg-white/10 hover:text-white">
+                    <i data-lucide="book-marked" class="w-4 h-4 text-emeraldaccent shrink-0"></i>
+                    <span>Mapel &amp; Guru Pengampu</span>
+                </button>
+
+                <button onclick="switchTab('bahan')" data-tab="bahan" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all text-slate-200 hover:bg-white/10 hover:text-white">
+                    <i data-lucide="library" class="w-4 h-4 text-yellowaccent shrink-0"></i>
+                    <span>Bahan &amp; Materi Ajar</span>
+                    <span id="sidebarBahanCount" class="ml-auto px-2 py-0.5 text-[10px] rounded-full bg-yellowaccent/25 text-yellow-200 font-semibold">0</span>
+                </button>
+
+                <button onclick="switchTab('galeri')" data-tab="galeri" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all text-slate-200 hover:bg-white/10 hover:text-white">
+                    <i data-lucide="images" class="w-4 h-4 text-pinkaccent shrink-0"></i>
+                    <span>Galeri Karya Siswa</span>
+                    <span id="sidebarGaleriCount" class="ml-auto px-2 py-0.5 text-[10px] rounded-full bg-pinkaccent/25 text-pink-200 font-semibold">0</span>
+                </button>
+
+                <p class="px-3 pt-3 text-[10px] font-bold uppercase tracking-widest text-softblue-200/70 mb-1.5">Inovasi &amp; Arsip</p>
+
+                <button onclick="switchTab('steam')" data-tab="steam" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all text-slate-200 hover:bg-white/10 hover:text-white">
+                    <i data-lucide="flask-conical" class="w-4 h-4 text-emeraldaccent shrink-0"></i>
+                    <span>STEAM &amp; Rush Laboy</span>
+                </button>
+
+                <button onclick="switchTab('riset')" data-tab="riset" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all text-slate-200 hover:bg-white/10 hover:text-white">
+                    <i data-lucide="microscope" class="w-4 h-4 text-pinkaccent shrink-0"></i>
+                    <span>Riset &amp; Taksonomi Bloom</span>
+                </button>
+
+                <button onclick="switchTab('arsip')" data-tab="arsip" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all text-slate-200 hover:bg-white/10 hover:text-white">
+                    <i data-lucide="folder-archive" class="w-4 h-4 text-yellowaccent shrink-0"></i>
+                    <span>Ruang Arsip Digital</span>
+                    <span id="sidebarArchiveCount" class="ml-auto px-2 py-0.5 text-[10px] rounded-full bg-yellowaccent/20 text-yellow-200 font-semibold">0</span>
+                </button>
+
+                <button onclick="switchTab('deploy')" data-tab="deploy" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all text-slate-200 hover:bg-white/10 hover:text-white">
+                    <i data-lucide="rocket" class="w-4 h-4 text-orangeaccent shrink-0"></i>
+                    <span>Web Deploy &amp; Manajemen</span>
+                </button>
+            </nav>
+        </div>
+
+        <!-- Info Status Publikasi di Bawah Sidebar -->
+        <div class="p-4 border-t border-white/10">
+            <div class="rounded-2xl bg-white/10 p-3.5 border border-white/10">
+                <div class="flex items-center justify-between mb-1.5">
+                    <span class="text-xs font-medium text-softblue-100">Status Portal</span>
+                    <span id="sidebarStatusBadge" class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emeraldaccent/25 text-emerald-300">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> Aktif
+                    </span>
+                </div>
+                <p class="text-[11px] text-slate-300 leading-relaxed">Data tersimpan otomatis di browser (LocalStorage) &amp; siap terhubung ke G-Drive / G-Sheet.</p>
+            </div>
+        </div>
+    </aside>
+
+    <!-- ==================== KONTEN UTAMA ==================== -->
+    <div class="lg:ml-72 flex-1 flex flex-col min-h-screen">
+
+        <!-- RUNNING TEXT (MARQUEE TICKER) VISI & MISI -->
+        <div class="bg-gradient-to-r from-navy-950 via-navy-900 to-navy-950 text-white border-b border-softblue-500/30 sticky top-0 z-30 shadow-md">
+            <div class="flex items-center">
+                <div class="shrink-0 bg-gradient-to-r from-orangeaccent to-pinkaccent px-3.5 py-2 text-[11px] font-bold uppercase tracking-wider flex items-center gap-1.5 shadow-md z-10">
+                    <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                    <span class="hidden sm:inline">Visi &amp; Misi</span>
+                </div>
+                <div class="marquee-wrapper flex-1 py-2 text-xs sm:text-[13px] font-medium text-softblue-100">
+                    <div class="marquee-content">
+                        <span class="inline-flex items-center gap-2">
+                            <span class="text-yellowaccent font-bold">★ Visi &amp; Misi:</span>
+                            Guru Pembelajar Sepanjang Masa
+                            <span class="text-emeraldaccent font-bold">|</span>
+                            Guru Inovatif &amp; Adaptif
+                            <span class="text-pinkaccent font-bold">|</span>
+                            Guru Masa Depan Berbasis Pembelajaran Mendalam STEAM &amp; Metode Rush Laboy
+                            <span class="text-orangeaccent font-bold">|</span>
+                            Mencetak Lulusan Agribisnis Ternak Ruminansia &amp; Unggas yang Kompeten, Berkarakter, dan Siap Kerja.
+                            <span class="text-yellowaccent font-bold ml-4">★</span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Header Atas -->
+            <header class="bg-white/95 backdrop-blur-md text-slate-800 px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between gap-4 border-b border-slate-200/80">
+                <div class="flex items-center gap-3">
+                    <button onclick="toggleSidebar()" class="lg:hidden p-2 rounded-xl bg-softblue-100 text-navy-900 hover:bg-softblue-200 transition" aria-label="Buka Menu">
+                        <i data-lucide="menu" class="w-5 h-5"></i>
+                    </button>
+                    <div>
+                        <h2 id="pageTitle" class="text-lg sm:text-xl font-extrabold text-navy-950 tracking-tight leading-tight">Beranda Meja Kerja</h2>
+                        <p id="pageSubtitle" class="text-xs text-slate-500 hidden sm:block">Ringkasan ekosistem pembelajaran mendalam Agribisnis Ternak Ruminansia &amp; Unggas</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <button onclick="switchTab('arsip')" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-softblue-100 text-navy-900 hover:bg-softblue-200 text-xs font-semibold transition">
+                        <i data-lucide="upload-cloud" class="w-4 h-4 text-softblue-500"></i>
+                        Upload Arsip
+                    </button>
+                    <button onclick="switchTab('deploy')" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-navy-900 text-white hover:bg-navy-800 text-xs font-semibold shadow-sm transition">
+                        <i data-lucide="globe" class="w-4 h-4 text-yellowaccent"></i>
+                        <span>Web Deploy</span>
+                    </button>
+                </div>
+            </header>
+        </div>
+
+        <!-- AREA KONTEN DINAMIS -->
+        <main class="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto space-y-6">
+
+            <!-- ==================== 1. TAB BERANDA (HOME) ==================== -->
+            <section id="tab-beranda" class="tab-panel space-y-6">
+                <!-- Layar Bergerak (Hero Slideshow Durasi Singkat 3.5 Detik) -->
+                <div id="heroCarousel" class="relative overflow-hidden rounded-3xl shadow-xl bg-navy-950 h-64 sm:h-80 md:h-[360px] group" onmouseenter="pauseHeroCarousel()" onmouseleave="resumeHeroCarousel()">
+                    <!-- Container Slide (Diisi oleh JS) -->
+                    <div id="heroSlidesContainer" class="relative w-full h-full"></div>
+
+                    <!-- Tombol Navigasi Kiri & Kanan -->
+                    <button onclick="prevHeroSlide()" aria-label="Slide Sebelumnya" class="absolute left-3 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-navy-950/60 hover:bg-navy-900 text-white border border-white/20 backdrop-blur-sm flex items-center justify-center transition opacity-80 sm:opacity-0 sm:group-hover:opacity-100">
+                        <i data-lucide="chevron-left" class="w-5 h-5"></i>
+                    </button>
+                    <button onclick="nextHeroSlide()" aria-label="Slide Berikutnya" class="absolute right-3 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-navy-950/60 hover:bg-navy-900 text-white border border-white/20 backdrop-blur-sm flex items-center justify-center transition opacity-80 sm:opacity-0 sm:group-hover:opacity-100">
+                        <i data-lucide="chevron-right" class="w-5 h-5"></i>
+                    </button>
+
+                    <!-- Indikator Dots -->
+                    <div id="heroDotsContainer" class="absolute bottom-5 right-5 z-20 flex items-center gap-2"></div>
+
+                    <!-- Progress Bar Durasi Singkat (3.5 detik) -->
+                    <div class="absolute bottom-0 left-0 right-0 h-1 bg-white/20 z-20">
+                        <div id="heroProgressBar" class="h-full bg-gradient-to-r from-emeraldaccent via-yellowaccent to-orangeaccent"></div>
+                    </div>
+                </div>
+
+                <!-- Banner Selamat Datang -->
+                <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-navy-950 via-navy-900 to-softblue-500 text-white p-6 sm:p-8 shadow-xl">
+                    <div class="absolute -right-10 -top-10 w-56 h-56 rounded-full bg-pinkaccent/20 blur-3xl"></div>
+                    <div class="absolute right-20 -bottom-16 w-64 h-64 rounded-full bg-emeraldaccent/20 blur-3xl"></div>
+                    <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+                        <div class="max-w-2xl space-y-3">
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm text-xs font-semibold text-yellow-200 border border-white/20">
+                                <i data-lucide="award" class="w-3.5 h-3.5"></i>
+                                Guru Profesional Produktif • SMK Agribisnis Ternak
+                            </span>
+                            <h3 class="text-2xl sm:text-3xl font-extrabold leading-tight">
+                                Selamat Datang di Dashboard <span class="text-softblue-200">Pembelajaran Mendalam</span>
+                            </h3>
+                            <p class="text-sm text-softblue-100 leading-relaxed">
+                                Jembatan digital untuk mengintegrasikan tupoksi guru, <strong>STEAM</strong>, <strong>Metode Rush Laboy</strong>, riset mandiri <strong>Ruang GTK (Taksonomi Bloom)</strong>, serta arsip Google Drive &amp; Google Sheets dalam satu meja kerja.
+                            </p>
+                    <div onclick="switchTab('riset')" class="cursor-pointer bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm hover:shadow-md hover:border-orange-300 transition flex items-center justify-between sm:col-span-2 xl:col-span-1">
+                        <div>
+                            <p class="text-[11px] font-semibold text-slate-500 uppercase tracking-wide">Riset &amp; Arsip</p>
+                            <p class="text-2xl font-extrabold text-navy-950 mt-1"><span id="statRisetTotal">0</span> <span class="text-xs font-semibold text-slate-400">riset</span></p>
+                            <p class="text-[11px] text-orangeaccent font-medium mt-1">Murid: <span id="statRisetMurid">0</span> • Produk: <span id="statRisetProduk">0</span></p>
+                        </div>
+                        <div class="w-10 h-10 rounded-xl bg-orange-100 text-orangeaccent flex items-center justify-center shrink-0">
+                            <i data-lucide="microscope" class="w-5 h-5"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4 Kartu Statistik Ringkas -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-5 gap-4">
+                    <div onclick="switchTab('siswa')" class="cursor-pointer bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm hover:shadow-md hover:border-softblue-300 transition flex items-center justify-between">
+                        <div>
+                            <p class="text-[11px] font-semibold text-slate-500 uppercase tracking-wide">Total Siswa</p>
+                            <p id="statStudents" class="text-2xl font-extrabold text-navy-950 mt-1">0</p>
+                            <p class="text-[11px] text-softblue-500 font-medium mt-1">Kelas X–XII ATR/ATU</p>
+                        </div>
+                        <div class="w-10 h-10 rounded-xl bg-softblue-100 text-softblue-500 flex items-center justify-center shrink-0">
+                            <i data-lucide="users" class="w-5 h-5"></i>
+                        </div>
+                    </div>
+
+                    <div onclick="switchTab('mapel')" class="cursor-pointer bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm hover:shadow-md hover:border-emerald-300 transition flex items-center justify-between">
+                        <div>
+                            <p class="text-[11px] font-semibold text-slate-500 uppercase tracking-wide">Total Mapel</p>
+                            <p id="statMapel" class="text-2xl font-extrabold text-navy-950 mt-1">0</p>
+                            <p class="text-[11px] text-emeraldaccent font-medium mt-1">Produktif &amp; Umum</p>
+                        </div>
+                        <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emeraldaccent flex items-center justify-center shrink-0">
+                            <i data-lucide="book-marked" class="w-5 h-5"></i>
+                        </div>
+                    </div>
+
+                    <div onclick="switchTab('bahan')" class="cursor-pointer bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm hover:shadow-md hover:border-yellow-300 transition flex items-center justify-between">
+                        <div>
+                            <p class="text-[11px] font-semibold text-slate-500 uppercase tracking-wide">Bahan Ajar</p>
+                            <p id="statBahan" class="text-2xl font-extrabold text-navy-950 mt-1">0</p>
+                            <p class="text-[11px] text-yellow-600 font-medium mt-1">Materi LMS Aktif</p>
+                        </div>
+                        <div class="w-10 h-10 rounded-xl bg-yellow-100 text-yellowaccent flex items-center justify-center shrink-0">
+                            <i data-lucide="library" class="w-5 h-5"></i>
+                        </div>
+                    </div>
+
+                    <div onclick="switchTab('galeri')" class="cursor-pointer bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm hover:shadow-md hover:border-pink-300 transition flex items-center justify-between">
+                        <div>
+                            <p class="text-[11px] font-semibold text-slate-500 uppercase tracking-wide">Karya Galeri</p>
+                            <p id="statGaleri" class="text-2xl font-extrabold text-navy-950 mt-1">0</p>
+                            <p class="text-[11px] text-pinkaccent font-medium mt-1">Foto, Video &amp; Proyek</p>
+                        </div>
+                        <div class="w-10 h-10 rounded-xl bg-pink-100 text-pinkaccent flex items-center justify-center shrink-0">
+                            <i data-lucide="images" class="w-5 h-5"></i>
+                        </div>
+                    </div>
+
+                    <div onclick="switchTab('arsip')" class="cursor-pointer bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm hover:shadow-md hover:border-orange-300 transition flex items-center justify-between sm:col-span-2 xl:col-span-1">
+                        <div>
+                            <p class="text-[11px] font-semibold text-slate-500 uppercase tracking-wide">Arsip &amp; Riset</p>
+                            <p id="statArchive" class="text-2xl font-extrabold text-navy-950 mt-1">0</p>
+                            <p class="text-[11px] text-orangeaccent font-medium mt-1">Riset: <span id="statRiset">75%</span></p>
+                        </div>
+                        <div class="w-10 h-10 rounded-xl bg-orange-100 text-orangeaccent flex items-center justify-center shrink-0">
+                            <i data-lucide="folder-open" class="w-5 h-5"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Prinsip Pembelajaran Mendalam STEAM x Metode Rush Laboy -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <div class="lg:col-span-2 bg-white rounded-3xl p-6 border border-slate-200/80 shadow-sm">
+                        <div class="flex items-center justify-between mb-5">
+                            <div>
+                                <h4 class="text-base font-bold text-navy-950">Prinsip Pembelajaran Mendalam</h4>
+                                <p class="text-xs text-slate-500">Sinergi STEAM × Metode Rush Laboy di Kandang &amp; Teaching Factory (TeFa)</p>
+                            </div>
+                            <span class="px-3 py-1 rounded-full text-xs font-bold bg-softblue-100 text-navy-900">4 Pilar</span>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div class="p-4 rounded-2xl bg-softblue-50 border border-softblue-200/70 space-y-1.5">
+                                <div class="flex items-center gap-2 text-navy-900 font-bold text-sm">
+                                    <span class="w-7 h-7 rounded-lg bg-softblue-500 text-white flex items-center justify-center text-xs">1</span>
+                                    Eksplorasi Nyata
+                                </div>
+                                <p class="text-xs text-slate-600 leading-relaxed">Peserta didik mengamati langsung kondisi ternak ruminansia &amp; unggas untuk memicu rasa ingin tahu ilmiah (<em>Science</em>).</p>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200/70 space-y-1.5">
+                                <div class="flex items-center gap-2 text-emerald-900 font-bold text-sm">
+                                    <span class="w-7 h-7 rounded-lg bg-emeraldaccent text-white flex items-center justify-center text-xs">2</span>
+                                    Kontekstual &amp; Terukur
+                                </div>
+                                <p class="text-xs text-slate-600 leading-relaxed">Pemanfaatan sensor suhu <em>brooding</em>, spreadsheet formulasi pakan, dan analisis FCR/ADG (<em>Tech &amp; Math</em>).</p>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-pink-50 border border-pink-200/70 space-y-1.5">
+                                <div class="flex items-center gap-2 text-pink-900 font-bold text-sm">
+                                    <span class="w-7 h-7 rounded-lg bg-pinkaccent text-white flex items-center justify-center text-xs">3</span>
+                                    Kolaboratif &amp; Kreatif
+                                </div>
+                                <p class="text-xs text-slate-600 leading-relaxed">Siswa merancang desain kandang ramah lingkungan &amp; kemasan produk TeFa yang menarik (<em>Engineering &amp; Arts</em>).</p>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-orange-50 border border-orange-200/70 space-y-1.5">
+                                <div class="flex items-center gap-2 text-orange-900 font-bold text-sm">
+                                    <span class="w-7 h-7 rounded-lg bg-orangeaccent text-white flex items-center justify-center text-xs">4</span>
+                                    Proyek Berbasis TeFa
+                                </div>
+                                <p class="text-xs text-slate-600 leading-relaxed">Evaluasi dan refleksi siklus pemeliharaan bersama untuk mencetak kompetensi siap kerja &amp; wirausaha.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Akses Cepat -->
+                    <div class="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-sm flex flex-col justify-between">
+                        <div>
+                            <h4 class="text-base font-bold text-navy-950 mb-1">Akses Cepat</h4>
+                            <p class="text-xs text-slate-500 mb-4">Pintasan menuju perangkat kerja utama Anda</p>
+                            <div class="space-y-2.5">
+                                <button onclick="switchTab('steam')" class="w-full p-3 rounded-2xl bg-slate-50 hover:bg-emerald-50 border border-slate-200 hover:border-emerald-300 transition flex items-center gap-3 text-left group">
+                                    <div class="w-9 h-9 rounded-xl bg-emeraldaccent/15 text-emeraldaccent flex items-center justify-center group-hover:bg-emeraldaccent group-hover:text-white transition">
+                                        <i data-lucide="clipboard-list" class="w-4 h-4"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs font-bold text-slate-800">Rencana Ajar STEAM</p>
+                                        <p class="text-[11px] text-slate-500">Checklist Metode Rush Laboy</p>
+                                    </div>
+                                </button>
+                                <button onclick="switchTab('riset')" class="w-full p-3 rounded-2xl bg-slate-50 hover:bg-pink-50 border border-slate-200 hover:border-pink-300 transition flex items-center gap-3 text-left group">
+                                    <div class="w-9 h-9 rounded-xl bg-pinkaccent/15 text-pinkaccent flex items-center justify-center group-hover:bg-pinkaccent group-hover:text-white transition">
+                                        <i data-lucide="layers" class="w-4 h-4"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs font-bold text-slate-800">Taksonomi Bloom C1–C6</p>
+                                        <p class="text-[11px] text-slate-500">Lacak siklus PTK Ruang GTK</p>
+                                    </div>
+                                </button>
+                                <button onclick="switchTab('arsip')" class="w-full p-3 rounded-2xl bg-slate-50 hover:bg-yellow-50 border border-slate-200 hover:border-yellow-300 transition flex items-center gap-3 text-left group">
+                                    <div class="w-9 h-9 rounded-xl bg-yellowaccent/20 text-yellow-700 flex items-center justify-center group-hover:bg-yellowaccent group-hover:text-white transition">
+                                        <i data-lucide="folder-up" class="w-4 h-4"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs font-bold text-slate-800">Upload &amp; Arsip Digital</p>
+                                        <p class="text-[11px] text-slate-500">PDF, PPT, DOCX, XLSX &amp; G-Drive</p>
+                                    </div>
+                                </button>
+                                <button onclick="switchTab('deploy')" class="w-full p-3 rounded-2xl bg-slate-50 hover:bg-orange-50 border border-slate-200 hover:border-orange-300 transition flex items-center gap-3 text-left group">
+                                    <div class="w-9 h-9 rounded-xl bg-orangeaccent/15 text-orangeaccent flex items-center justify-center group-hover:bg-orangeaccent group-hover:text-white transition">
+                                        <i data-lucide="settings-2" class="w-4 h-4"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs font-bold text-slate-800">Manage Deploy</p>
+                                        <p class="text-[11px] text-slate-500">Kelola tautan publik &amp; database</p>
+                                    </div>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== 2. TAB KELAS, JURUSAN & DATA SISWA ==================== -->
+            <section id="tab-siswa" class="tab-panel hidden space-y-5">
+                <div class="bg-white rounded-3xl p-5 border border-slate-200/80 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                    <div>
+                        <h3 class="text-lg font-extrabold text-navy-950">Kelas, Jurusan &amp; Data Siswa (X – XII)</h3>
+                        <p class="text-xs text-slate-500 mt-0.5">Kelola database peserta didik Agribisnis Ternak Ruminansia (ATR) &amp; Unggas (ATU)</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <input id="searchSiswa" oninput="renderStudents()" type="text" placeholder="Cari NIS atau nama..." class="text-xs bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-softblue-500 w-full sm:w-44">
+                        <select id="filterSiswaJurusan" onchange="renderStudents()" class="text-xs bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 font-medium text-slate-700">
+                            <option value="ALL">Semua Jurusan</option>
+                            <option value="ATR">ATR (Ruminansia)</option>
+                            <option value="ATU">ATU (Unggas)</option>
+                        </select>
+                        <select id="filterSiswaKelas" onchange="renderStudents()" class="text-xs bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 font-medium text-slate-700">
+                            <option value="ALL">Semua Kelas</option>
+                            <option value="X">Kelas X</option>
+                            <option value="XI">Kelas XI</option>
+                            <option value="XII">Kelas XII</option>
+                        </select>
+                        <button onclick="openStudentModal()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs font-bold shadow-sm transition shrink-0">
+                            <i data-lucide="user-plus" class="w-4 h-4"></i> Tambah Siswa
+                        </button>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-3xl border border-slate-200/80 shadow-sm overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-slate-50 text-[11px] font-bold uppercase tracking-wider text-slate-500 border-b border-slate-200">
+                                    <th class="px-5 py-3.5">NIS</th>
+                                    <th class="px-4 py-3.5">Nama Lengkap</th>
+                                    <th class="px-4 py-3.5 text-center">L/P</th>
+                                    <th class="px-4 py-3.5">Kelas / Jurusan</th>
+                                    <th class="px-4 py-3.5">Status</th>
+                                    <th class="px-4 py-3.5 text-center">Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="studentTableBody" class="divide-y divide-slate-100 text-xs sm:text-sm"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== 3. TAB MAPEL, GURU PENGAMPU & WALI KELAS ==================== -->
+            <section id="tab-mapel" class="tab-panel hidden space-y-5">
+                <div class="bg-white rounded-3xl p-5 border border-slate-200/80 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                    <div>
+                        <h3 class="text-lg font-extrabold text-navy-950">Mata Pelajaran, Guru Pengampu, Wali Kelas &amp; Guru Wali</h3>
+                        <p class="text-xs text-slate-500 mt-0.5">Pemetaan mata pelajaran produktif dan pendamping per kelas (X–XII) ATR &amp; ATU</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <select id="filterMapelJurusan" onchange="renderMapel()" class="text-xs bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 font-medium text-slate-700">
+                            <option value="ALL">Semua Jurusan</option>
+                            <option value="ATR">ATR (Ruminansia)</option>
+                            <option value="ATU">ATU (Unggas)</option>
+                        </select>
+                        <select id="filterMapelKelas" onchange="renderMapel()" class="text-xs bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 font-medium text-slate-700">
+                            <option value="ALL">Semua Kelas</option>
+                            <option value="X">Kelas X</option>
+                            <option value="XI">Kelas XI</option>
+                            <option value="XII">Kelas XII</option>
+                        </select>
+                        <button onclick="openMapelModal()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emeraldaccent hover:bg-emerald-600 text-white text-xs font-bold shadow-sm transition shrink-0">
+                            <i data-lucide="plus" class="w-4 h-4"></i> Tambah Pemetaan
+                        </button>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-3xl border border-slate-200/80 shadow-sm overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-slate-50 text-[11px] font-bold uppercase tracking-wider text-slate-500 border-b border-slate-200">
+                                    <th class="px-5 py-3.5">Mata Pelajaran</th>
+                                    <th class="px-4 py-3.5">Kelas / Jurusan</th>
+                                    <th class="px-4 py-3.5">Guru Pengampu</th>
+                                    <th class="px-4 py-3.5">Wali Kelas</th>
+                                    <th class="px-4 py-3.5">Guru Wali</th>
+                                    <th class="px-4 py-3.5 text-center">Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="mapelTableBody" class="divide-y divide-slate-100 text-xs sm:text-sm"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== 4. TAB RUANG BAHAN AJAR & MATERI AJAR (LMS) ==================== -->
+            <section id="tab-bahan" class="tab-panel hidden space-y-5">
+                <div class="bg-white rounded-3xl p-5 border border-slate-200/80 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                    <div>
+                        <h3 class="text-lg font-extrabold text-navy-950">Ruang Bahan Ajar &amp; Materi Ajar (LMS)</h3>
+                        <p class="text-xs text-slate-500 mt-0.5">Simpan modul PDF, presentasi PPT, DOCX, tautan video, dan ringkasan materi terstruktur</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <select id="filterBahanJurusan" onchange="renderBahan()" class="text-xs bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 font-medium text-slate-700">
+                            <option value="ALL">Semua Jurusan</option>
+                            <option value="ATR">ATR (Ruminansia)</option>
+                            <option value="ATU">ATU (Unggas)</option>
+                        </select>
+                        <select id="filterBahanKelas" onchange="renderBahan()" class="text-xs bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 font-medium text-slate-700">
+                            <option value="ALL">Semua Kelas</option>
+                            <option value="X">Kelas X</option>
+                            <option value="XI">Kelas XI</option>
+                            <option value="XII">Kelas XII</option>
+                        </select>
+                        <button onclick="openBahanModal()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-yellowaccent hover:bg-yellow-600 text-navy-950 text-xs font-bold shadow-sm transition shrink-0">
+                            <i data-lucide="plus-circle" class="w-4 h-4"></i> Tambah Bahan Ajar
+                        </button>
+                    </div>
+                </div>
+
+                <div id="bahanGridContainer" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5"></div>
+            </section>
+
+            <!-- ==================== 5. TAB GALERI FOTO, VIDEO & HASIL KERJA SISWA ==================== -->
+            <section id="tab-galeri" class="tab-panel hidden space-y-5">
+                <div class="bg-white rounded-3xl p-5 border border-slate-200/80 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                    <div>
+                        <h3 class="text-lg font-extrabold text-navy-950">Galeri Foto, Video &amp; Hasil Kerja Siswa</h3>
+                        <p class="text-xs text-slate-500 mt-0.5">Dokumentasi praktik kandang &amp; proyek TeFa yang terhubung dengan materi bahan ajar</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <select id="filterGaleriJurusan" onchange="renderGaleri()" class="text-xs bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 font-medium text-slate-700">
+                            <option value="ALL">Semua Jurusan</option>
+                            <option value="ATR">ATR (Ruminansia)</option>
+                            <option value="ATU">ATU (Unggas)</option>
+                        </select>
+                        <select id="filterGaleriTipe" onchange="renderGaleri()" class="text-xs bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 font-medium text-slate-700">
+                            <option value="ALL">Semua Tipe</option>
+                            <option value="Foto">Foto</option>
+                            <option value="Video">Video</option>
+                            <option value="Hasil Kerja">Hasil Kerja</option>
+                        </select>
+                        <button onclick="openGaleriModal()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-pinkaccent hover:bg-pink-600 text-white text-xs font-bold shadow-sm transition shrink-0">
+                            <i data-lucide="image-plus" class="w-4 h-4"></i> Tambah Karya
+                        </button>
+                    </div>
+                </div>
+
+                <div id="galeriGridContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+            </section>
+
+            <!-- ==================== 6. TAB STEAM & RUSH LABOY ==================== -->
+            <section id="tab-steam" class="tab-panel hidden space-y-5">
+                <div class="bg-white rounded-3xl p-5 border border-slate-200/80 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <h3 class="text-lg font-extrabold text-navy-950">Rencana Ajar STEAM × Metode Rush Laboy</h3>
+                        <p class="text-xs text-slate-500 mt-0.5">Kelola proyek pembelajaran mendalam Agribisnis Ternak Ruminansia (ATR) &amp; Unggas (ATU)</p>
+                    </div>
+                    <button onclick="openSteamModal()" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-emeraldaccent hover:bg-emerald-600 text-white text-xs font-bold shadow-sm transition shrink-0">
+                        <i data-lucide="plus-circle" class="w-4 h-4"></i> Tambah Rencana Ajar
+                    </button>
+                </div>
+                <div id="steamListContainer" class="grid grid-cols-1 lg:grid-cols-2 gap-5"></div>
+            </section>
+
+            <!-- ==================== 7. TAB RISET MANDIRI (2 BAGIAN) ==================== -->
+            <section id="tab-riset" class="tab-panel hidden space-y-5">
+                <!-- Header & Sub-Tab Switcher -->
+                <div class="bg-white rounded-3xl p-5 border border-slate-200/80 shadow-sm space-y-4">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                        <div>
+                            <h3 class="text-lg font-extrabold text-navy-950">Riset Mandiri Guru &amp; Inovasi</h3>
+                            <p class="text-xs text-slate-500 mt-0.5">Terbagi menjadi riset pendidikan langsung ke murid (Ruang GTK) dan riset penelitian produk baru/inovatif</p>
+                        </div>
+                        <button id="btnAddRisetDinamis" onclick="openCurrentRisetModal()" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-pinkaccent hover:bg-pink-600 text-white text-xs font-bold shadow-sm transition shrink-0">
+                            <i data-lucide="plus-circle" class="w-4 h-4"></i> Tambah Riset
+                        </button>
+                    </div>
+
+                    <!-- 2 Sub-Tab -->
+                    <div class="flex flex-wrap gap-2 p-1.5 bg-slate-100 rounded-2xl w-fit">
+                        <button id="subTabMurid" onclick="switchRisetSubTab('murid')" class="px-4 py-2 rounded-xl text-xs font-bold transition bg-white text-navy-950 shadow-sm flex items-center gap-2">
+                            <i data-lucide="users-round" class="w-4 h-4 text-pinkaccent"></i>
+                            1. Riset Pendidikan Langsung ke Murid
+                        </button>
+                        <button id="subTabProduk" onclick="switchRisetSubTab('produk')" class="px-4 py-2 rounded-xl text-xs font-bold transition text-slate-600 hover:text-navy-950 flex items-center gap-2">
+                            <i data-lucide="flask-round" class="w-4 h-4 text-emeraldaccent"></i>
+                            2. Riset Penelitian Produk Baru / Inovatif
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Sub-Bagian 1: Riset Pendidikan Langsung ke Murid -->
+                <div id="risetPanelMurid" class="bg-white rounded-3xl border border-slate-200/80 shadow-sm overflow-hidden">
+                    <div class="p-4 sm:p-5 border-b border-slate-100 flex items-center justify-between bg-pink-50/40">
+                        <div>
+                            <h4 class="text-sm font-bold text-navy-950">Riset Pendidikan Langsung ke Murid (PTK / Ruang GTK)</h4>
+                            <p class="text-[11px] text-slate-500">Fokus pada metode kombinasi, Taksonomi Bloom (C1–C6), pre-test/post-test, observasi &amp; refleksi</p>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-pink-100 text-pinkaccent">Taksonomi Bloom</span>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-slate-50 text-[11px] font-bold uppercase tracking-wider text-slate-500 border-b border-slate-200">
+                                    <th class="px-5 py-3.5">Judul Riset Pendidikan</th>
+                                    <th class="px-4 py-3.5">Jurusan</th>
+                                    <th class="px-4 py-3.5">Target Bloom</th>
+                                    <th class="px-4 py-3.5">Siklus / Metode</th>
+                                    <th class="px-4 py-3.5">Progres</th>
+                                    <th class="px-4 py-3.5 text-center">Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="risetTableBody" class="divide-y divide-slate-100 text-xs sm:text-sm"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Sub-Bagian 2: Riset Penelitian Produk Baru / Inovatif -->
+                <div id="risetPanelProduk" class="hidden bg-white rounded-3xl border border-slate-200/80 shadow-sm overflow-hidden">
+                    <div class="p-4 sm:p-5 border-b border-slate-100 flex items-center justify-between bg-emerald-50/40">
+                        <div>
+                            <h4 class="text-sm font-bold text-navy-950">Riset Penelitian Produk Baru / Inovatif</h4>
+                            <p class="text-[11px] text-slate-500">Inovasi pakan/silase rumput odot, formulasi ransum alternatif, teknologi kandang &amp; olahan hasil ternak</p>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">Uji Lab &amp; Prototipe</span>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-slate-50 text-[11px] font-bold uppercase tracking-wider text-slate-500 border-b border-slate-200">
+                                    <th class="px-5 py-3.5">Judul Inovasi / Produk Baru</th>
+                                    <th class="px-4 py-3.5">Kategori</th>
+                                    <th class="px-4 py-3.5">Parameter Uji / Lab</th>
+                                    <th class="px-4 py-3.5">Status Prototipe</th>
+                                    <th class="px-4 py-3.5">Progres</th>
+                                    <th class="px-4 py-3.5 text-center">Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="risetProdukTableBody" class="divide-y divide-slate-100 text-xs sm:text-sm"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== 8. TAB RUANG ARSIP DIGITAL ==================== -->
+            <section id="tab-arsip" class="tab-panel hidden space-y-5">
+                <div class="bg-white rounded-3xl p-5 border border-slate-200/80 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                    <div>
+                        <h3 class="text-lg font-extrabold text-navy-950">Ruang Arsip Digital</h3>
+                        <p class="text-xs text-slate-500 mt-0.5">Unggah dokumen PDF, PPT, DOCX, XLSX, dan kelola tautan Google Drive / Google Sheets</p>
+                    </div>
+                    <label class="cursor-pointer inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs font-bold shadow-sm transition shrink-0">
+                        <i data-lucide="upload-cloud" class="w-4 h-4 text-yellowaccent"></i>
+                        <span>Unggah Multi-File</span>
+                        <input type="file" multiple onchange="handleFileUpload(event)" class="hidden">
+                    </label>
+                </div>
+
+                <!-- Tautan Cepat Cloud G-Drive & G-Sheet -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-softblue-100 text-softblue-500 flex items-center justify-center shrink-0">
+                            <i data-lucide="hard-drive" class="w-5 h-5"></i>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <p class="text-[11px] font-bold text-slate-500 uppercase">Google Drive Utama</p>
+                            <input id="displayGdrive" type="text" readonly class="text-xs text-navy-900 font-medium w-full truncate bg-transparent focus:outline-none">
+                        </div>
+                        <button onclick="openDbLinkModal('gdrive')" class="p-2 rounded-lg text-navy-900 hover:bg-softblue-100" title="Edit URL"><i data-lucide="pencil" class="w-4 h-4"></i></button>
+                        <a id="openGdriveBtn" href="#" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-xl bg-softblue-500 text-white text-xs font-bold">Buka</a>
+                    </div>
+                    <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emeraldaccent flex items-center justify-center shrink-0">
+                            <i data-lucide="table" class="w-5 h-5"></i>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <p class="text-[11px] font-bold text-slate-500 uppercase">Google Sheets Rekap</p>
+                            <input id="displayGsheet" type="text" readonly class="text-xs text-navy-900 font-medium w-full truncate bg-transparent focus:outline-none">
+                        </div>
+                        <button onclick="openDbLinkModal('gsheet')" class="p-2 rounded-lg text-navy-900 hover:bg-softblue-100" title="Edit URL"><i data-lucide="pencil" class="w-4 h-4"></i></button>
+                        <a id="openGsheetBtn" href="#" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-xl bg-emeraldaccent text-white text-xs font-bold">Buka</a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== 5. TAB WEB DEPLOY & MANAJEMEN ==================== -->
+            <section id="tab-deploy" class="tab-panel hidden space-y-6">
+                <!-- Panel Utama Web Deploy -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <div class="lg:col-span-2 bg-gradient-to-br from-navy-950 to-navy-900 text-white rounded-3xl p-6 sm:p-8 shadow-lg space-y-6">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                            <div>
+                                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 text-yellow-300 text-xs font-semibold mb-2">
+                                    <i data-lucide="globe" class="w-3.5 h-3.5"></i> Pusat Publikasi &amp; Integrasi
+                                </span>
+                                <h3 class="text-xl sm:text-2xl font-extrabold">Web Deploy &amp; Manajemen</h3>
+                                <p class="text-xs text-softblue-200 mt-1">Kelola status publikasi portal meja kerja guru dan bagikan tautan ke rekan sejawat atau pengawas.</p>
+                            </div>
+                            <div class="flex items-center gap-2 bg-white/10 p-2 rounded-2xl border border-white/15 shrink-0">
+                                <span class="text-xs font-medium pl-2">Status:</span>
+                                <button id="deployStatusToggle" onclick="toggleDeployStatus()" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-emeraldaccent text-white shadow transition">
+                                    Aktif
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Tombol Aksi Utama Deploy -->
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <button onclick="openDeployModal('deploy')" class="p-4 rounded-2xl bg-orangeaccent hover:bg-orange-600 text-white font-bold text-sm shadow-lg transition flex flex-col items-center gap-2">
+                                <i data-lucide="rocket" class="w-6 h-6"></i>
+                                <span>Web Deploy</span>
+                            </button>
+                            <button onclick="openDeployModal('manage')" class="p-4 rounded-2xl bg-white/15 hover:bg-white/25 border border-white/20 text-white font-bold text-sm transition flex flex-col items-center gap-2">
+                                <i data-lucide="sliders-horizontal" class="w-6 h-6 text-softblue-200"></i>
+                                <span>Manage Deploy</span>
+                            </button>
+                            <button onclick="copyPublicUrl()" class="p-4 rounded-2xl bg-emeraldaccent hover:bg-emerald-600 text-white font-bold text-sm shadow-lg transition flex flex-col items-center gap-2">
+                                <i data-lucide="copy" class="w-6 h-6"></i>
+                                <span>Salin Tautan Publik</span>
+                            </button>
+                        </div>
+
+                        <!-- Kotak URL Publik -->
+                        <div class="bg-white/10 rounded-2xl p-3.5 flex items-center gap-3 border border-white/15">
+                            <i data-lucide="link" class="w-4 h-4 text-softblue-200 shrink-0"></i>
+                            <input id="publicUrlInput" type="text" readonly value="https://guru-atr-atu.sch.id/meja-kerja-steam" class="bg-transparent text-xs sm:text-sm text-white w-full focus:outline-none">
+                            <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-1 rounded-lg bg-emeraldaccent/25 text-emerald-300 shrink-0">HTTPS</span>
+                        </div>
+                    </div>
+
+                    <!-- Ringkasan Versi Deploy -->
+                    <div class="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-sm space-y-4">
+                        <h4 class="text-base font-bold text-navy-950">Informasi Deployment</h4>
+                        <div class="space-y-3 text-xs">
+                            <div class="flex items-center justify-between py-2 border-b border-slate-100">
+                                <span class="text-slate-500">Versi Aplikasi</span>
+                                <span class="font-bold text-navy-900">v2.4.0 (STEAM Lab)</span>
+                            </div>
+                            <div class="flex items-center justify-between py-2 border-b border-slate-100">
+                                <span class="text-slate-500">Terakhir Diperbarui</span>
+                                <span id="lastDeployTime" class="font-bold text-slate-800">Hari ini</span>
+                            </div>
+                            <div class="flex items-center justify-between py-2 border-b border-slate-100">
+                                <span class="text-slate-500">Penyimpanan</span>
+                                <span class="font-bold text-emeraldaccent">LocalStorage + Cloud</span>
+                            </div>
+                            <div class="flex items-center justify-between py-2">
+                                <span class="text-slate-500">Aksesibilitas</span>
+                                <span class="font-bold text-slate-800">Desktop &amp; Mobile</span>
+                            </div>
+                        </div>
+                        <button onclick="exportBackupJson()" class="w-full py-2.5 rounded-xl bg-softblue-100 hover:bg-softblue-200 text-navy-900 font-bold text-xs transition flex items-center justify-center gap-2">
+                            <i data-lucide="download" class="w-4 h-4"></i> Unduh Cadangan Data (JSON)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Panel Konfigurasi Tautan Database (G-Drive, G-Sheet, PPT, PDF) -->
+                <div class="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-sm">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+                        <div>
+                            <h4 class="text-base font-bold text-navy-950">Konfigurasi Tautan Database Eksternal</h4>
+                            <p class="text-xs text-slate-500">Hubungkan meja kerja Anda dengan repositori Google Drive, Google Sheets, PPT, dan PDF</p>
+                        </div>
+                        <button onclick="saveAllDbLinks()" class="px-4 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs font-bold transition shrink-0">
+                            Simpan Semua Tautan
+                        </button>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1.5">URL Google Drive (Folder Arsip Utama)</label>
+                            <input id="cfgGdrive" type="url" placeholder="https://drive.google.com/..." class="w-full text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-softblue-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1.5">URL Google Sheets (Rekap Nilai &amp; FCR)</label>
+                            <input id="cfgGsheet" type="url" placeholder="https://docs.google.com/spreadsheets/..." class="w-full text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-emeraldaccent">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1.5">URL Repositori Presentasi (PPT / Google Slides)</label>
+                            <input id="cfgPpt" type="url" placeholder="https://docs.google.com/presentation/..." class="w-full text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-orangeaccent">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1.5">URL Repositori Modul Ajar (PDF)</label>
+                            <input id="cfgPdf" type="url" placeholder="https://drive.google.com/file/d/..." class="w-full text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-pinkaccent">
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="px-6 py-4 text-center text-[11px] text-slate-500 border-t border-slate-200/70 bg-white/60">
+            Dashboard Meja Kerja Guru Profesional Agribisnis Ternak (ATR &amp; ATU) • Pembelajaran Mendalam STEAM × Metode Rush Laboy
+        </footer>
+    </div>
+
+    <!-- ==================== MODAL GLOBAL INTERAKTIF ==================== -->
+    <div id="modalBackdrop" class="fixed inset-0 bg-navy-950/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div id="modalBox" class="bg-white rounded-3xl shadow-2xl w-full max-w-lg overflow-hidden border border-slate-200 transform transition-all">
+            <div class="px-6 py-4 bg-gradient-to-r from-navy-950 to-navy-900 text-white flex items-center justify-between">
+                <h3 id="modalTitle" class="font-bold text-base">Judul Modal</h3>
+                <button onclick="closeModal()" class="p-1.5 rounded-lg hover:bg-white/15 transition">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div id="modalContent" class="p-6 max-h-[75vh] overflow-y-auto"></div>
+        </div>
+    </div>
+
+    <!-- ==================== TOAST NOTIFIKASI ==================== -->
+    <div id="toastContainer" class="fixed bottom-5 right-5 z-[60] flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- ==================== LOGIKA JAVASCRIPT ==================== -->
+    <script>
+        // Kunci penyimpanan LocalStorage
+        const STORAGE_KEY = 'guru_atr_atu_dashboard_v1';
+
+        // Data bawaan (default) agar dashboard langsung hidup saat pertama kali dibuka
+        const defaultState = {
+            deployStatus: 'Aktif',
+            lastDeploy: 'Hari ini, 09:00',
+            publicUrl: 'https://guru-atr-atu.sch.id/meja-kerja-steam',
+            dbLinks: {
+                gdrive: 'https://drive.google.com/drive/folders/contoh-arsip-atr-atu',
+                gsheet: 'https://docs.google.com/spreadsheets/d/contoh-rekap-nilai-fcr',
+                ppt: 'https://docs.google.com/presentation/d/contoh-materi-steam',
+                pdf: 'https://drive.google.com/file/d/contoh-modul-ajar-pdf'
+            },
+            steamPlans: [
+                {
+                    id: 'st-1',
+                    title: 'Formulasi Ransum Ayam Pedaging Berbasis Bahan Lokal',
+                    jurusan: 'ATU',
+                    steamTags: ['Science', 'Technology', 'Math'],
+                    steps: [
+                        { label: 'Eksplorasi kandungan nutrisi bahan pakan lokal', done: true },
+                        { label: 'Perhitungan Pearson Square / Excel Solver', done: true },
+                        { label: 'Praktik pencampuran pakan di gudang TeFa', done: false },
+                        { label: 'Refleksi hasil bobot badan & FCR mingguan', done: false }
+                    ]
+                },
+                {
+                    id: 'st-2',
+                    title: 'Manajemen Brooding & Otomatisasi Suhu Kandang',
+                    jurusan: 'ATU',
+                    steamTags: ['Science', 'Technology', 'Engineering', 'Arts'],
+                    steps: [
+                        { label: 'Pengamatan perilaku DOC (sebaran di bawah brooder)', done: true },
+                        { label: 'Pemasangan & kalibrasi termohigrometer', done: false },
+                        { label: 'Desain poster SOP Biosekuriti kandang menarik', done: false }
+                    ]
+                },
+                {
+                    id: 'st-3',
+                    title: 'Inovasi Silase & Bank Pakan Hijauan Ruminansia',
+                    jurusan: 'ATR',
+                    steamTags: ['Science', 'Engineering', 'Arts', 'Math'],
+                    steps: [
+                        { label: 'Pemilihan hijauan (Rumput Odot / Pakchong)', done: true },
+                        { label: 'Pembuatan drum fermentasi anaerob', done: true },
+                        { label: 'Uji organoleptik aroma, warna & pH silase', done: true },
+                        { label: 'Perhitungan estimasi biaya per kg silase', done: false }
+                    ]
+                }
+            ],
+            risetList: [
+                {
+                    id: 'rs-1',
+                    title: 'Peningkatan Kemampuan Analisis Formulasi Ransum melalui Problem-Based Learning',
+                    kompetensi: 'ATU',
+                    bloom: 'C4 - Menganalisis',
+                    siklus: 'Siklus 2',
+                    progres: 85
+                },
+                {
+                    id: 'rs-2',
+                    title: 'Efektivitas PjBL Berbasis TeFa pada Keterampilan Mencipta Inovasi Pakan Ruminansia',
+                    kompetensi: 'ATR',
+                    bloom: 'C6 - Mencipta',
+                    siklus: 'Siklus 1',
+                    progres: 60
+                }
+            ],
+            risetProdukList: [
+                {
+                    id: 'rp-1',
+                    title: 'Silase Fermentasi Rumput Odot dengan Penambahan Molases & Probiotik',
+                    kategori: 'Pakan & Silase',
+                    parameterUji: 'pH 4.0–4.2, Uji Organoleptik & Protein Kasar',
+                    statusPrototipe: 'Uji Lab',
+                    progres: 75
+                },
+                {
+                    id: 'rp-2',
+                    title: 'Ransum Alternatif Unggas Berbasis Maggot BSF & Tepung Daun Kelor',
+                    kategori: 'Formulasi Ransum',
+                    parameterUji: 'Uji Palatabilitas, ADG & FCR Ayam Broiler',
+                    statusPrototipe: 'Prototipe',
+                    progres: 50
+                }
+            ],
+            archives: [
+                {
+                    id: 'ar-1',
+                    name: 'Modul_Ajar_Brooding_ATU_Fase_F.pdf',
+                    category: 'Modul Ajar',
+                    type: 'PDF',
+                    size: '2.4 MB',
+                    date: '2026-12-20',
+                    note: 'Perangkat ajar lengkap dengan LKPD & asesmen'
+                },
+                {
+                    id: 'ar-2',
+                    name: 'Rekap_FCR_Dan_ADG_TeFa_2026.xlsx',
+                    category: 'Data Praktik',
+                    type: 'XLS',
+                    size: '840 KB',
+                    date: '2026-12-21',
+                    note: 'Data penimbangan mingguan siklus kandang'
+                },
+                {
+                    id: 'ar-3',
+                    name: 'Presentasi_STEAM_Rush_Laboy.pptx',
+                    category: 'Media Ajar',
+                    type: 'PPT',
+                    size: '5.1 MB',
+                    date: '2026-12-22',
+                    note: 'Slide pengantar proyek kandang ramah lingkungan'
+                }
+            ],
+            students: [
+                { id: 'sw-1', nis: '20261001', name: 'Ahmad Fauzi', gender: 'L', kelas: 'X', jurusan: 'ATR', status: 'Aktif' },
+                { id: 'sw-2', nis: '20261002', name: 'Siti Nurhaliza', gender: 'P', kelas: 'X', jurusan: 'ATU', status: 'Aktif' },
+                { id: 'sw-3', nis: '20251104', name: 'Budi Santoso', gender: 'L', kelas: 'XI', jurusan: 'ATR', status: 'Aktif' },
+                { id: 'sw-4', nis: '20251108', name: 'Dewi Lestari', gender: 'P', kelas: 'XI', jurusan: 'ATU', status: 'Aktif' },
+                { id: 'sw-5', nis: '20241203', name: 'Rizky Pratama', gender: 'L', kelas: 'XII', jurusan: 'ATR', status: 'PKL' },
+                { id: 'sw-6', nis: '20241209', name: 'Nadia Putri', gender: 'P', kelas: 'XII', jurusan: 'ATU', status: 'PKL' }
+            ],
+            mapelList: [
+                {
+                    id: 'mp-1',
+                    name: 'Pemeliharaan Ternak Ruminansia',
+                    kelas: 'XI',
+                    jurusan: 'ATR',
+                    guruPengampu: 'Ir. Hendra Wijaya, S.Pt.',
+                    waliKelas: 'Dra. Sri Wahyuni',
+                    guruWali: 'Dian Purnama, S.Pd.'
+                },
+                {
+                    id: 'mp-2',
+                    name: 'Pakan & Nutrisi Ternak Unggas',
+                    kelas: 'XI',
+                    jurusan: 'ATU',
+                    guruPengampu: 'Rina Marlina, S.Pt., M.Si.',
+                    waliKelas: 'Drs. Agus Salim',
+                    guruWali: 'Fajar Hidayat, S.Pd.'
+                },
+                {
+                    id: 'mp-3',
+                    name: 'Kesehatan & Biosekuriti Ternak',
+                    kelas: 'XII',
+                    jurusan: 'ATU',
+                    guruPengampu: 'drh. Bayu Saputra',
+                    waliKelas: 'Siti Aminah, S.Pd.',
+                    guruWali: 'Rina Marlina, S.Pt., M.Si.'
+                },
+                {
+                    id: 'mp-4',
+                    name: 'Dasar-Dasar Agribisnis Ternak',
+                    kelas: 'X',
+                    jurusan: 'ATR',
+                    guruPengampu: 'Ir. Hendra Wijaya, S.Pt.',
+                    waliKelas: 'Yusuf Kurniawan, S.Pd.',
+                    guruWali: 'Dra. Sri Wahyuni'
+                }
+            ],
+            bahanAjar: [
+                {
+                    id: 'bh-1',
+                    title: 'Modul Formulasi Ransum Ayam Broiler',
+                    mapel: 'Pakan & Nutrisi Ternak Unggas',
+                    kelas: 'XI',
+                    jurusan: 'ATU',
+                    fileType: 'PDF',
+                    link: 'https://drive.google.com/file/d/contoh-modul-ransum',
+                    summary: 'Panduan perhitungan Pearson Square, kebutuhan PK/EM ayam broiler fase starter hingga finisher, serta contoh studi kasus TeFa.'
+                },
+                {
+                    id: 'bh-2',
+                    title: 'Teknik Pembuatan Silase & Hijauan',
+                    mapel: 'Pemeliharaan Ternak Ruminansia',
+                    kelas: 'XI',
+                    jurusan: 'ATR',
+                    fileType: 'PPT',
+                    link: 'https://docs.google.com/presentation/d/contoh-silase-atr',
+                    summary: 'Slide interaktif tahap pencacahan rumput odot/pakchong, penambahan molases, pemadatan anaerob, hingga uji organoleptik.'
+                },
+                {
+                    id: 'bh-3',
+                    title: 'Video SOP Biosekuriti Kandang Closed House',
+                    mapel: 'Kesehatan & Biosekuriti Ternak',
+                    kelas: 'XII',
+                    jurusan: 'ATU',
+                    fileType: 'YouTube',
+                    link: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
+                    summary: 'Prosedur penyemprotan desinfektan, dipping alas kaki, serta pencegahan heat stress pada kandang modern.'
+                }
+            ],
+            galeriItems: [
+                {
+                    id: 'gl-1',
+                    title: 'Praktik Pencampuran Pakan Lokal Fase Finisher',
+                    tipe: 'Foto',
+                    kelas: 'XI',
+                    jurusan: 'ATU',
+                    materiTerkait: 'Modul Formulasi Ransum Ayam Broiler',
+                    url: 'https://placehold.co/600x400/1e3a8a/ffffff?text=Praktik+Pakan+ATU',
+                    desc: 'Siswa kelas XI ATU menimbang dan mencampur jagung giling, dedak, dan konsentrat di gudang pakan TeFa.'
+                },
+                {
+                    id: 'gl-2',
+                    title: 'Uji Kualitas Silase Rumput Pakchong',
+                    tipe: 'Hasil Kerja',
+                    kelas: 'XI',
+                    jurusan: 'ATR',
+                    materiTerkait: 'Teknik Pembuatan Silase & Hijauan',
+                    url: 'https://placehold.co/600x400/10b981/ffffff?text=Silase+Ruminansia+ATR',
+                    desc: 'Hasil fermentasi 21 hari menunjukkan aroma asam segar, warna hijau kecokelatan, dan pH 4.1.'
+                },
+                {
+                    id: 'gl-3',
+                    title: 'Video Dokumentasi Sanitasi Kandang DOC',
+                    tipe: 'Video',
+                    kelas: 'XII',
+                    jurusan: 'ATU',
+                    materiTerkait: 'Video SOP Biosekuriti Kandang Closed House',
+                    url: 'https://placehold.co/600x400/ec4899/ffffff?text=Video+Biosekuriti+ATU',
+                    desc: 'Dokumentasi singkat persiapan brooding dan sterilisasi kandang sebelum chick-in.'
+                }
+            ]
+        };
+
+        let state = loadState();
+
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return JSON.parse(JSON.stringify(defaultState));
+                return { ...defaultState, ...JSON.parse(raw) };
+            } catch (e) {
+                return JSON.parse(JSON.stringify(defaultState));
+            }
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            } catch (e) {
+                showToast('Gagal menyimpan data lokal.', 'error');
+            }
+            updateDashboardStats();
+        }
+
+        // Metadata Judul Halaman
+        const tabMeta = {
+            beranda: {
+                title: 'Beranda Meja Kerja LMS',
+                subtitle: 'Ringkasan ekosistem pembelajaran mendalam Agribisnis Ternak Ruminansia & Unggas'
+            },
+            siswa: {
+                title: 'Kelas, Jurusan & Data Siswa',
+                subtitle: 'Database peserta didik Kelas X – XII Jurusan ATR & ATU'
+            },
+            mapel: {
+                title: 'Mapel, Guru Pengampu & Wali Kelas',
+                subtitle: 'Pemetaan mata pelajaran produktif, wali kelas, dan guru wali'
+            },
+            bahan: {
+                title: 'Ruang Bahan Ajar & Materi Ajar',
+                subtitle: 'Repositori modul PDF, PPT, DOCX, link Google Drive & ringkasan materi'
+            },
+            galeri: {
+                title: 'Galeri Foto, Video & Hasil Kerja',
+                subtitle: 'Dokumentasi praktik kandang & proyek TeFa sesuai materi ajar'
+            },
+            steam: {
+                title: 'Pembelajaran STEAM & Rush Laboy',
+                subtitle: 'Perencanaan terintegrasi dan checklist tahapan metode Rush Laboy'
+            },
+            riset: {
+                title: 'Riset Mandiri & Taksonomi Bloom',
+                subtitle: 'Dokumentasi Ruang GTK dan pemetaan lompatan kognitif C1–C6'
+            },
+            arsip: {
+                title: 'Ruang Arsip Digital',
+                subtitle: 'Unggah dokumen, kelola metadata, dan integrasi Google Drive / Sheets'
+            },
+            deploy: {
+                title: 'Web Deploy & Manajemen',
+                subtitle: 'Pusat publikasi portal, tautan database, dan cadangan data'
+            }
+        };
+
+        // Navigasi Antar 5 Menu
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-panel').forEach(el => el.classList.add('hidden'));
+            const target = document.getElementById('tab-' + tabId);
+            if (target) target.classList.remove('hidden');
+
+            // Perbarui gaya tombol aktif sidebar
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                if (btn.dataset.tab === tabId) {
+                    btn.className = 'nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-medium transition-all bg-white/15 text-white shadow-sm border border-white/15';
+                } else {
+                    btn.className = 'nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-medium transition-all text-slate-200 hover:bg-white/10 hover:text-white';
+                }
+            });
+
+            // Perbarui header
+            document.getElementById('pageTitle').textContent = tabMeta[tabId].title;
+            document.getElementById('pageSubtitle').textContent = tabMeta[tabId].subtitle;
+
+            // Tutup sidebar di mobile
+            const sidebar = document.getElementById('sidebar');
+            if (window.innerWidth < 1024 && !sidebar.classList.contains('-translate-x-full')) {
+                toggleSidebar();
+            }
+
+            lucide.createIcons();
+        }
+
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('mobileOverlay');
+            sidebar.classList.toggle('-translate-x-full');
+            overlay.classList.toggle('hidden');
+        }
+
+        // Perbarui Statistik Beranda & Sidebar
+        function updateDashboardStats() {
+            const setEl = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+            setEl('statStudents', state.students.length);
+            setEl('sidebarStudentCount', state.students.length);
+            setEl('statMapel', state.mapelList.length);
+            setEl('statBahan', state.bahanAjar.length);
+            setEl('sidebarBahanCount', state.bahanAjar.length);
+            setEl('statGaleri', state.galeriItems.length);
+            setEl('sidebarGaleriCount', state.galeriItems.length);
+            setEl('statSteam', state.steamPlans.length);
+            setEl('statArchive', state.archives.length);
+            setEl('sidebarArchiveCount', state.archives.length);
+            const rMurid = (state.risetList || []).length;
+            const rProduk = (state.risetProdukList || []).length;
+            setEl('statRisetMurid', rMurid);
+            setEl('statRisetProduk', rProduk);
+            setEl('statRisetTotal', rMurid + rProduk);
+            // Sinkronisasi status deploy
+            const statusToggle = document.getElementById('deployStatusToggle');
+            const sidebarBadge = document.getElementById('sidebarStatusBadge');
+            if (state.deployStatus === 'Aktif') {
+                statusToggle.textContent = 'Aktif';
+                statusToggle.className = 'px-3.5 py-1.5 rounded-xl text-xs font-bold bg-emeraldaccent text-white shadow transition';
+                sidebarBadge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> Aktif';
+                sidebarBadge.className = 'inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emeraldaccent/25 text-emerald-300';
+            } else {
+                statusToggle.textContent = 'Draf';
+                statusToggle.className = 'px-3.5 py-1.5 rounded-xl text-xs font-bold bg-yellowaccent text-navy-950 shadow transition';
+                sidebarBadge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-yellow-400"></span> Draf';
+                sidebarBadge.className = 'inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-bold bg-yellowaccent/25 text-yellow-200';
+            }
+            document.getElementById('lastDeployTime').textContent = state.lastDeploy;
+        }
+
+        // ==================== RENDER TAB STEAM & RUSH LABOY ====================
+        function renderSteamPlans() {
+            const container = document.getElementById('steamListContainer');
+            if (state.steamPlans.length === 0) {
+                container.innerHTML = `<div class="lg:col-span-2 bg-white rounded-3xl p-10 text-center text-slate-500 border border-slate-200">Belum ada rencana ajar STEAM. Klik <strong>Tambah Rencana Ajar</strong> untuk memulai.</div>`;
+                return;
+            }
+            const tagColors = {
+                Science: 'bg-softblue-100 text-navy-900',
+                Technology: 'bg-emerald-100 text-emerald-800',
+                Engineering: 'bg-orange-100 text-orange-800',
+                Arts: 'bg-pink-100 text-pink-800',
+                Math: 'bg-yellow-100 text-yellow-800'
+            };
+
+            container.innerHTML = state.steamPlans.map(plan => {
+                const doneCount = plan.steps.filter(s => s.done).length;
+                const pct = plan.steps.length ? Math.round((doneCount / plan.steps.length) * 100) : 0;
+                return `
+                <div class="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200/80 shadow-sm flex flex-col justify-between gap-4">
+                    <div>
+                        <div class="flex items-start justify-between gap-3">
+                            <div>
+                                <span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider mb-2 ${plan.jurusan === 'ATR' ? 'bg-emerald-100 text-emerald-800' : 'bg-orange-100 text-orange-800'}">
+                                    ${plan.jurusan === 'ATR' ? 'Ruminansia (ATR)' : 'Unggas (ATU)'}
+                                </span>
+                                <h4 class="font-bold text-navy-950 text-sm sm:text-base leading-snug">${escapeHtml(plan.title)}</h4>
+                            </div>
+                            <button onclick="deleteSteamPlan('${plan.id}')" class="p-1.5 rounded-lg text-slate-400 hover:text-red-600 hover:bg-red-50 transition" title="Hapus Rencana">
+                                <i data-lucide="trash-2" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+
+                        <div class="flex flex-wrap gap-1.5 mt-3">
+                            ${plan.steamTags.map(t => `<span class="px-2 py-0.5 rounded-lg text-[10px] font-semibold ${tagColors[t] || 'bg-slate-100 text-slate-700'}">${t}</span>`).join('')}
+                        </div>
+
+                        <!-- Checklist Tahapan Metode Rush Laboy -->
+                        <div class="mt-4 space-y-2">
+                            <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Checklist Tahapan Rush Laboy</p>
+                            ${plan.steps.map((step, idx) => `
+                                <label class="flex items-center gap-2.5 p-2 rounded-xl hover:bg-slate-50 cursor-pointer transition text-xs sm:text-sm">
+                                    <input type="checkbox" ${step.done ? 'checked' : ''} onchange="toggleSteamStep('${plan.id}', ${idx})" class="w-4 h-4 rounded accent-emeraldaccent cursor-pointer">
+                                    <span class="${step.done ? 'line-through text-slate-400' : 'text-slate-700'}">${escapeHtml(step.label)}</span>
+                                </label>
+                            `).join('')}
+                        </div>
+                    </div>
+
+                    <div class="pt-3 border-t border-slate-100">
+                        <div class="flex items-center justify-between text-xs mb-1.5">
+                            <span class="font-semibold text-slate-500">Keterlaksanaan</span>
+                            <span class="font-bold text-navy-900">${doneCount}/${plan.steps.length} (${pct}%)</span>
+                        </div>
+                        <div class="w-full h-2 rounded-full bg-slate-100 overflow-hidden">
+                            <div class="h-full rounded-full bg-gradient-to-r from-softblue-500 to-emeraldaccent transition-all duration-300" style="width:${pct}%"></div>
+                        </div>
+                    </div>
+                </div>`;
+            }).join('');
+            lucide.createIcons();
+        }
+
+        function toggleSteamStep(planId, idx) {
+            const plan = state.steamPlans.find(p => p.id === planId);
+            if (!plan) return;
+            plan.steps[idx].done = !plan.steps[idx].done;
+            saveState();
+            renderSteamPlans();
+        }
+
+        function deleteSteamPlan(planId) {
+            state.steamPlans = state.steamPlans.filter(p => p.id !== planId);
+            saveState();
+            renderSteamPlans();
+            showToast('Rencana ajar STEAM dihapus.');
+        }
+
+        function openSteamModal() {
+            openModal('Tambah Rencana Ajar STEAM', `
+                <form onsubmit="submitSteamPlan(event)" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Judul Proyek / Materi</label>
+                        <input id="newSteamTitle" required type="text" placeholder="Contoh: Pembuatan Pupuk Organik Cair dari Feses Ternak" class="w-full text-sm bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-emeraldaccent">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Konsentrasi Keahlian</label>
+                        <select id="newSteamJurusan" class="w-full text-sm bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5">
+                            <option value="ATR">Agribisnis Ternak Ruminansia (ATR)</option>
+                            <option value="ATU">Agribisnis Ternak Unggas (ATU)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1.5">Elemen STEAM</label>
+                        <div class="flex flex-wrap gap-2 text-xs">
+                            ${['Science','Technology','Engineering','Arts','Math'].map(el => `
+                                <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 cursor-pointer">
+                                    <input type="checkbox" name="steamTag" value="${el}" checked class="accent-navy-900"> ${el}
+                                </label>
+                            `).join('')}
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Tahapan Rush Laboy (pisahkan dengan baris baru)</label>
+                        <textarea id="newSteamSteps" rows="3" required placeholder="Eksplorasi masalah di kandang&#10;Rancangan solusi & jadwal kerja&#10;Praktik TeFa & evaluasi hasil" class="w-full text-sm bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-emeraldaccent"></textarea>
+                    </div>
+                    <div class="flex justify-end gap-2 pt-2">
+                        <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">Batal</button>
+                        <button type="submit" class="px-5 py-2 rounded-xl bg-emeraldaccent text-white text-xs font-bold hover:bg-emerald-600">Simpan Rencana</button>
+                    </div>
+                </form>
+            `);
+        }
+
+        function submitSteamPlan(e) {
+            e.preventDefault();
+            const title = document.getElementById('newSteamTitle').value.trim();
+            const jurusan = document.getElementById('newSteamJurusan').value;
+            const tags = Array.from(document.querySelectorAll('input[name="steamTag"]:checked')).map(c => c.value);
+            const stepsRaw = document.getElementById('newSteamSteps').value.split('\n').map(s => s.trim()).filter(Boolean);
+            state.steamPlans.unshift({
+                id: 'st-' + Date.now(),
+                title,
+                jurusan,
+                steamTags: tags.length ? tags : ['Science'],
+                steps: stepsRaw.map(label => ({ label, done: false }))
+            });
+            saveState();
+            renderSteamPlans();
+            closeModal();
+            showToast('Rencana ajar STEAM berhasil ditambahkan!', 'success');
+        }
+
+        // ==================== RENDER TAB RISET MANDIRI ====================
+        function renderRisetTable() {
+            const tbody = document.getElementById('risetTableBody');
+            if (state.risetList.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="6" class="px-5 py-8 text-center text-slate-400">Belum ada dokumentasi riset mandiri.</td></tr>`;
+                return;
+            }
+            tbody.innerHTML = state.risetList.map(r => `
+                <tr class="hover:bg-softblue-50/60 transition">
+                    <td class="px-5 py-3.5 font-semibold text-navy-950 max-w-xs">${escapeHtml(r.title)}</td>
+                    <td class="px-4 py-3.5">
+                        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${r.kompetensi === 'ATR' ? 'bg-emerald-100 text-emerald-800' : 'bg-orange-100 text-orange-800'}">${r.kompetensi}</span>
+                    </td>
+                    <td class="px-4 py-3.5"><span class="px-2.5 py-0.5 rounded-lg bg-pink-100 text-pinkaccent text-[11px] font-bold">${escapeHtml(r.bloom)}</span></td>
+                    <td class="px-4 py-3.5 text-slate-600 font-medium">${escapeHtml(r.siklus)}</td>
+                    <td class="px-4 py-3.5 min-w-[130px]">
+                        <div class="flex items-center gap-2">
+                            <div class="flex-1 h-2 rounded-full bg-slate-100 overflow-hidden">
+                                <div class="h-full rounded-full bg-gradient-to-r from-pinkaccent to-orangeaccent" style="width:${r.progres}%"></div>
+                            </div>
+                            <span class="text-xs font-bold text-slate-700">${r.progres}%</span>
+                        </div>
+                    </td>
+                    <td class="px-4 py-3.5">
+                        <div class="flex items-center justify-center gap-1.5">
+                            <button onclick="openRisetModal('${r.id}')" class="p-2 rounded-lg text-navy-900 hover:bg-softblue-100 transition" title="Edit Riset">
+                                <i data-lucide="pencil" class="w-4 h-4"></i>
+                            </button>
+                            <button onclick="deleteRiset('${r.id}')" class="p-2 rounded-lg text-slate-400 hover:text-red-600 hover:bg-red-50 transition" title="Hapus">
+                                <i data-lucide="trash-2" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        function openRisetModal(id = null) {
+            const existing = id ? state.risetList.find(r => r.id === id) : null;
+            openModal(existing ? 'Edit Riset Mandiri' : 'Tambah Riset Mandiri', `
+                <form onsubmit="submitRiset(event, '${id || ''}')" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Judul Riset Mandiri (PTK / Best Practice)</label>
+                        <input id="rsTitle" required type="text" value="${existing ? escapeHtml(existing.title) : ''}" class="w-full text-sm bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5">
+                    </div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Kompetensi</label>
+                            <select id="rsKomp" class="w-full text-sm bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5">
+                                <option value="ATR" ${existing?.kompetensi === 'ATR' ? 'selected' : ''}>ATR (Ruminansia)</option>
+                                <option value="ATU" ${existing?.kompetensi === 'ATU' ? 'selected' : ''}>ATU (Unggas)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Target Taksonomi Bloom</label>
+                            <select id="rsBloom" class="w-full text-sm bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5">
+                                ${['C2 - Memahami','C3 - Menerapkan','C4 - Menganalisis','C5 - Mengevaluasi','C6 - Mencipta'].map(b => `
+                                    <option value="${b}" ${existing?.bloom === b ? 'selected' : ''}>${b}</option>
+                                `).join('')}
+                            </select>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Siklus / Tahap</label>
+                            <input id="rsSiklus" required type="text" value="${existing ? escapeHtml(existing.siklus) : 'Siklus 1'}" class="w-full text-sm bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Progres (%)</label>
+                            <input id="rsProgres" required type="number" min="0" max="100" value="${existing ? existing.progres : 25}" class="w-full text-sm bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5">
+                        </div>
+                    </div>
+                    <div class="flex justify-end gap-2 pt-2">
+                        <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">Batal</button>
+                        <button type="submit" class="px-5 py-2 rounded-xl bg-pinkaccent text-white text-xs font-bold hover:bg-pink-600">Simpan</button>
+                    </div>
+                </form>
+            `);
+        }
+
+        function submitRiset(e, id) {
+            e.preventDefault();
+            const payload = {
+                id: id || ('rs-' + Date.now()),
+                title: document.getElementById('rsTitle').value.trim(),
+                kompetensi: document.getElementById('rsKomp').value,
+                bloom: document.getElementById('rsBloom').value,
+                siklus: document.getElementById('rsSiklus').value.trim(),
+                progres: Math.min(100, Math.max(0, Number(document.getElementById('rsProgres').value)))
+            };
+            if (id) {
+                const idx = state.risetList.findIndex(r => r.id === id);
+                if (idx > -1) state.risetList[idx] = payload;
+                showToast('Data riset berhasil diperbarui.', 'success');
+            } else {
+                state.risetList.unshift(payload);
+                showToast('Riset mandiri baru ditambahkan!', 'success');
+            }
+            saveState();
+            renderRisetTable();
+            closeModal();
+        }
+
+        function deleteRiset(id) {
+            state.risetList = state.risetList.filter(r => r.id !== id);
+            saveState();
+            renderRisetTable();
+            showToast('Riset dihapus.');
+        }
+
+        // ==================== SUB-TAB & CRUD RISET PRODUK BARU / INOVATIF ====================
+        let activeRisetSubTab = 'murid';
+
+        function switchRisetSubTab(tab) {
+            activeRisetSubTab = tab;
+            const pMurid = document.getElementById('risetPanelMurid');
+            const pProduk = document.getElementById('risetPanelProduk');
+            const bMurid = document.getElementById('subTabMurid');
+            const bProduk = document.getElementById('subTabProduk');
+            const btnAdd = document.getElementById('btnAddRisetDinamis');
+
+            if (tab === 'murid') {
+                pMurid.classList.remove('hidden');
+                pProduk.classList.add('hidden');
+                bMurid.className = 'px-4 py-2 rounded-xl text-xs font-bold transition bg-white text-navy-950 shadow-sm flex items-center gap-2';
+                bProduk.className = 'px-4 py-2 rounded-xl text-xs font-bold transition text-slate-600 hover:text-navy-950 flex items-center gap-2';
+                btnAdd.className = 'inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-pinkaccent hover:bg-pink-600 text-white text-xs font-bold shadow-sm transition shrink-0';
+                btnAdd.innerHTML = '<i data-lucide="plus-circle" class="w-4 h-4"></i> Tambah Riset Murid';
+            } else {
+                pMurid.classList.add('hidden');
+                pProduk.classList.remove('hidden');
+                bProduk.className = 'px-4 py-2 rounded-xl text-xs font-bold transition bg-white text-navy-950 shadow-sm flex items-center gap-2';
+                bMurid.className = 'px-4 py-2 rounded-xl text-xs font-bold transition text-slate-600 hover:text-navy-950 flex items-center gap-2';
+                btnAdd.className = 'inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-emeraldaccent hover:bg-emerald-600 text-white text-xs font-bold shadow-sm transition shrink-0';
+                btnAdd.innerHTML = '<i data-lucide="plus-circle" class="w-4 h-4"></i> Tambah Riset Produk';
+            }
+            lucide.createIcons();
+        }
+
+        function openCurrentRisetModal() {
+            if (activeRisetSubTab === 'murid') {
+                openRisetModal();
+            } else {
+                openRisetProdukModal();
+            }
+        }
+
+        function renderRisetProdukTable() {
+            const tbody = document.getElementById('risetProdukTableBody');
+            if (!tbody) return;
+            const list = state.risetProdukList || [];
+            if (list.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="6" class="px-5 py-8 text-center text-slate-400">Belum ada riset penelitian produk baru / inovatif.</td></tr>`;
+                return;
+            }
+            tbody.innerHTML = list.map(rp => `
+                <tr class="hover:bg-emerald-50/40 transition">
+                    <td class="px-5 py-3.5 font-semibold text-navy-950 max-w-xs">${escapeHtml(rp.title)}</td>
+                    <td class="px-4 py-3.5">
+                        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-softblue-100 text-navy-900">${escapeHtml(rp.kategori)}</span>
+                    </td>
+                    <td class="px-4 py-3.5 text-slate-600 text-xs max-w-xs">${escapeHtml(rp.parameterUji)}</td>
+                    <td class="px-4 py-3.5">
+                        <span class="px-2.5 py-0.5 rounded-lg bg-emerald-100 text-emerald-800 text-[11px] font-bold">${escapeHtml(rp.statusPrototipe)}</span>
+                    </td>
+                    <td class="px-4 py-3.5 min-w-[130px]">
+                        <div class="flex items-center gap-2">
+                            <div class="flex-1 h-2 rounded-full bg-slate-100 overflow-hidden">
+                                <div class="h-full rounded-full bg-gradient-to-r from-emeraldaccent to-softblue-500" style="width:${rp.progres}%"></div>
+                            </div>
+                            <span class="text-xs font-bold text-slate-700">${rp.progres}%</span>
+                        </div>
+                    </td>
+                    <td class="px-4 py-3.5">
+                        <div class="flex items-center justify-center gap-1.5">
+                            <button onclick="openRisetProdukModal('${rp.id}')" class="p-2 rounded-lg text-navy-900 hover:bg-softblue-100 transition" title="Edit Riset Produk">
+                                <i data-lucide="pencil" class="w-4 h-4"></i>
+                            </button>
+                            <button onclick="deleteRisetProduk('${rp.id}')" class="p-2 rounded-lg text-slate-400 hover:text-red-600 hover:bg-red-50 transition" title="Hapus">
+                                <i data-lucide="trash-2" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        function openRisetProdukModal(id = null) {
+            const list = state.risetProdukList || [];
+            const ex = id ? list.find(r => r.id === id) : null;
+            openModal(ex ? 'Edit Riset Produk Baru / Inovatif' : 'Tambah Riset Produk Baru / Inovatif', `
+                <form onsubmit="submitRisetProduk(event, '${id || ''}')" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Judul Inovasi / Produk Baru</label>
+                        <input id="rpTitle" required type="text" value="${ex ? escapeHtml(ex.title) : ''}" placeholder="Contoh: Silase Rumput Odot Probiotik" class="w-full text-sm bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5">
+                    </div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Kategori Inovasi</label>
+                            <select id="rpKat" class="w-full text-sm bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5">
+                                ${['Pakan & Silase','Formulasi Ransum','Teknologi Kandang','Olahan Hasil Ternak','Biosekuriti / Obat Herbal'].map(k => `
+                                    <option value="${k}" ${ex?.kategori === k ? 'selected' : ''}>${k}</option>
+                                `).join('')}
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Status Prototipe / HAKI</label>
+                            <select id="rpStatus" class="w-full text-sm bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5">
+                                ${['Ide / Draf','Prototipe','Uji Lab','Uji Lapang','Siap TeFa / HAKI'].map(s => `
+                                    <option value="${s}" ${ex?.statusPrototipe === s ? 'selected' : ''}>${s}</option>
+                                `).join('')}
+                            </select>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Parameter Uji Lab / Organoleptik</label>
+                        <input id="rpParam" required type="text" value="${ex ? escapeHtml(ex.parameterUji) : ''}" placeholder="pH, Kadar Air, Protein Kasar, Aroma, Warna" class="w-full text-sm bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Progres (%)</label>
+                        <input id="rpProgres" required type="number" min="0" max="100" value="${ex ? ex.progres : 25}" class="w-full text-sm bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5">
+                    </div>
+                    <div class="flex justify-end gap-2 pt-2">
+                        <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">Batal</button>
+                        <button type="submit" class="px-5 py-2 rounded-xl bg-emeraldaccent text-white text-xs font-bold hover:bg-emerald-600">Simpan</button>
+                    </div>
+                </form>
+            `);
+        }
+
+        function submitRisetProduk(e, id) {
+            e.preventDefault();
+            if (!state.risetProdukList) state.risetProdukList = [];
+            const payload = {
+                id: id || ('rp-' + Date.now()),
+                title: document.getElementById('rpTitle').value.trim(),
+                kategori: document.getElementById('rpKat').value,
+                parameterUji: document.getElementById('rpParam').value.trim(),
+                statusPrototipe: document.getElementById('rpStatus').value,
+                progres: Math.min(100, Math.max(0, Number(document.getElementById('rpProgres').value)))
+            };
+            if (id) {
+                const idx = state.risetProdukList.findIndex(r => r.id === id);
+                if (idx > -1) state.risetProdukList[idx] = payload;
+                showToast('Riset produk inovatif berhasil diperbarui.', 'success');
+            } else {
+                state.risetProdukList.unshift(payload);
+                showToast('Riset produk inovatif baru ditambahkan!', 'success');
+            }
+            saveState();
+            renderRisetProdukTable();
+            closeModal();
+        }
+
+        function deleteRisetProduk(id) {
+            state.risetProdukList = (state.risetProdukList || []).filter(r => r.id !== id);
+            saveState();
+            renderRisetProdukTable();
+            showToast('Riset produk inovatif dihapus.');
+        }
+
+        // ==================== HERO SLIDESHOW / CAROUSEL (3.5 DETIK) ====================
+        const heroSlidesData = [
+            {
+                badge: 'Diskusi & Kolaborasi',
+                badgeClass: 'bg-softblue-500 text-white',
+                title: 'Siswa Sedang Belajar & Diskusi di Kelas',
+                desc: 'Penerapan metode Rush Laboy dan pemecahan masalah nyata (PBL) untuk merancang proyek agribisnis ternak.',
+                img: 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1400&q=80',
+                fallback: 'https://placehold.co/1200x500/1e3a8a/ffffff?text=Siswa+Belajar+%26+Diskusi+di+Kelas'
+            },
+            {
+                badge: 'Laboratorium Ternak',
+                badgeClass: 'bg-pinkaccent text-white',
+                title: 'Praktik Laboratorium Agribisnis Ternak',
+                desc: 'Pengujian kualitas pakan, analisis nutrisi, serta pemeriksaan kesehatan ternak secara terukur.',
+                img: 'https://images.unsplash.com/photo-1582719471384-894fbb16e074?auto=format&fit=crop&w=1400&q=80',
+                fallback: 'https://placehold.co/1200x500/ec4899/ffffff?text=Praktik+Laboratorium+Agribisnis+Ternak'
+            },
+            {
+                badge: 'Pakan Hijauan (ATR)',
+                badgeClass: 'bg-emeraldaccent text-white',
+                title: 'Praktik Menanam Rumput Odot',
+                desc: 'Pengembangan bank pakan hijauan berkualitas tinggi untuk mendukung nutrisi ternak ruminansia berkelanjutan.',
+                img: 'https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=1400&q=80',
+                fallback: 'https://placehold.co/1200x500/10b981/ffffff?text=Praktik+Menanam+Rumput+Odot'
+            },
+            {
+                badge: 'Reproduksi Ternak (ATR)',
+                badgeClass: 'bg-yellowaccent text-navy-950',
+                title: 'Praktik Inseminasi Buatan (IB) Ternak Sapi',
+                desc: 'Keterampilan klinis reproduksi sapi potong dan perah sesuai standar operasional prosedur industri.',
+                img: 'https://images.unsplash.com/photo-1500595046743-cd271d694d30?auto=format&fit=crop&w=1400&q=80',
+                fallback: 'https://placehold.co/1200x500/eab308/0f172a?text=Praktik+IB+Ternak+Sapi'
+            },
+            {
+                badge: 'Teaching Factory (ATU/ATR)',
+                badgeClass: 'bg-orangeaccent text-white',
+                title: 'Praktik Pemeliharaan Ternak Unggas & Ruminansia',
+                desc: 'Manajemen brooding, biosekuriti kandang, dan evaluasi FCR untuk mencetak lulusan siap kerja.',
+                img: 'https://images.unsplash.com/photo-1548550023-2bdb3c5beed7?auto=format&fit=crop&w=1400&q=80',
+                fallback: 'https://placehold.co/1200x500/f97316/ffffff?text=Pemeliharaan+Ternak+Unggas+%26+Ruminansia'
+            }
+        ];
+
+        let currentHeroSlide = 0;
+        let heroTimer = null;
+        let heroPaused = false;
+
+        function initHeroCarousel() {
+            const slidesEl = document.getElementById('heroSlidesContainer');
+            const dotsEl = document.getElementById('heroDotsContainer');
+            if (!slidesEl || !dotsEl) return;
+
+            slidesEl.innerHTML = heroSlidesData.map((s, idx) => `
+                <div class="hero-slide absolute inset-0 transition-opacity duration-700 ${idx === 0 ? 'opacity-100 z-10 slide-active' : 'opacity-0 z-0 pointer-events-none'}">
+                    <img src="${s.img}" alt="${escapeHtml(s.title)}" onerror="this.src='${s.fallback}'" class="slide-img w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/40 to-transparent"></div>
+                    <div class="absolute bottom-6 left-6 right-16 z-10 max-w-2xl space-y-2 text-white">
+                        <span class="inline-block px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider shadow ${s.badgeClass}">${escapeHtml(s.badge)}</span>
+                        <h3 class="text-xl sm:text-2xl md:text-3xl font-extrabold leading-tight drop-shadow">${escapeHtml(s.title)}</h3>
+                        <p class="text-xs sm:text-sm text-softblue-100 leading-relaxed hidden sm:block">${escapeHtml(s.desc)}</p>
+                    </div>
+                </div>
+            `).join('');
+
+            dotsEl.innerHTML = heroSlidesData.map((_, idx) => `
+                <button onclick="goToHeroSlide(${idx})" aria-label="Slide ${idx + 1}" class="hero-dot h-2 rounded-full transition-all duration-300 ${idx === 0 ? 'w-7 bg-yellowaccent' : 'w-2 bg-white/50 hover:bg-white'}"></button>
+            `).join('');
+
+            startHeroTimer();
+        }
+
+        function goToHeroSlide(index) {
+            currentHeroSlide = (index + heroSlidesData.length) % heroSlidesData.length;
+            const slides = document.querySelectorAll('.hero-slide');
+            const dots = document.querySelectorAll('.hero-dot');
+            slides.forEach((el, i) => {
+                if (i === currentHeroSlide) {
+                    el.classList.remove('opacity-0', 'z-0', 'pointer-events-none');
+                    el.classList.add('opacity-100', 'z-10', 'slide-active');
+                } else {
+                    el.classList.remove('opacity-100', 'z-10', 'slide-active');
+                    el.classList.add('opacity-0', 'z-0', 'pointer-events-none');
+                }
+            });
+            dots.forEach((d, i) => {
+                d.className = i === currentHeroSlide
+                    ? 'hero-dot h-2 rounded-full transition-all duration-300 w-7 bg-yellowaccent'
+                    : 'hero-dot h-2 rounded-full transition-all duration-300 w-2 bg-white/50 hover:bg-white';
+            });
+            restartHeroProgress();
+        }
+
+        function nextHeroSlide() {
+            goToHeroSlide(currentHeroSlide + 1);
+        }
+
+        function prevHeroSlide() {
+            goToHeroSlide(currentHeroSlide - 1);
+        }
+
+        function restartHeroProgress() {
+            const bar = document.getElementById('heroProgressBar');
+            if (!bar) return;
+            bar.classList.remove('progress-anim');
+            void bar.offsetWidth;
+            if (!heroPaused) bar.classList.add('progress-anim');
+        }
+
+        function startHeroTimer() {
+            clearInterval(heroTimer);
+            restartHeroProgress();
+            heroTimer = setInterval(() => {
+                if (!heroPaused) nextHeroSlide();
+            }, 3500);
+        }
+
+        function pauseHeroCarousel() {
+            heroPaused = true;
+            const bar = document.getElementById('heroProgressBar');
+            if (bar) bar.style.animationPlayState = 'paused';
+        }
+
+        function resumeHeroCarousel() {
+            heroPaused = false;
+            const bar = document.getElementById('heroProgressBar');
+            if (bar) bar.style.animationPlayState = 'running';
+        }
+
+        // Inisialisasi saat halaman siap
+        window.addEventListener('DOMContentLoaded', () => {
+            initHeroCarousel();
+            renderStudents();
+            renderMapel();
+            renderBahan();
+            renderGaleri();
+            renderSteamPlans();
+            renderRisetTable();
+            renderRisetProdukTable();
+            renderArchives();
+            syncDbLinksUI();
+            updateDashboardStats();
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
